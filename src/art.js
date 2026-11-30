@@ -1,6 +1,10 @@
 // Every texture in the game is painted here on a 2D canvas at boot.
 import { rnd, lerp } from './gfx.js';
 
+const normalKernel = await fetch(new URL('./normals.wasm', import.meta.url))
+  .then(response => response.arrayBuffer()).then(bytes => WebAssembly.instantiate(bytes))
+  .then(({instance}) => instance.exports).catch(() => null);
+
 const cv = (w, h) => {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
@@ -257,6 +261,15 @@ export function waterHeight(size = 256) {
 export function normalFrom(src, strength = 2) {
   const w = src.width, h = src.height;
   const d = src.getContext('2d').getImageData(0, 0, w, h).data;
+  if (normalKernel) {
+    const address = normalKernel.reserve(d.length);
+    new Uint8Array(normalKernel.memory.buffer, address, d.length).set(d);
+    normalKernel.normals(w, h, strength);
+    const [canvas, ctx] = cv(w, h);
+    const bytes = new Uint8ClampedArray(normalKernel.memory.buffer, address, d.length);
+    ctx.putImageData(new ImageData(bytes, w, h), 0, 0);
+    return canvas;
+  }
   const H = (x, y) => { const i = (((y + h) % h) * w + ((x + w) % w)) * 4; return (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255; };
   const [c, g] = cv(w, h);
   const out = g.createImageData(w, h);
