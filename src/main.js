@@ -29,8 +29,8 @@ ui.mute(snd.muted);
 
 const GRAV = 30, JUMP_V = 10.6, ROLL_T = 0.78, STEP = 0.75, PLATFORM_Y = 1.12;
 const mobile = matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) < 820;
-let stage, props, course, cast, fx, hero = null, chaser = null, heroId = localStorage.getItem('maple.hero') || 'beat';
-if (heroId !== 'mine' && !ROSTER.some((c) => c.id === heroId)) heroId = 'beat';
+let stage, props, course, cast, fx, hero = null, chaser = null, heroId = localStorage.getItem('maple.hero') || 'wukong';
+if (heroId !== 'mine' && !ROSTER.some((c) => c.id === heroId)) heroId = 'wukong';
 let best = +localStorage.getItem('maple.best') || 0;
 let time = 0, shake = 0, runSeed = +q.get('seed') || 0;
 let heroShadow, chaserShadow;
@@ -68,7 +68,7 @@ try {
   cast.loadMoveClips().catch(() => {}); // next in line, ahead of the crash reactions
   performance.mark('b4');
   const mine = await loadRunner(); // the player's own PINOC character, kept in this browser
-  if (mine?.vsplat) { mineBlob = mine.vsplat; cast.setCustom(mine.vsplat); ui.mine(mine.photo); } else if (heroId === 'mine') heroId = 'beat';
+  if (mine?.vsplat) { mineBlob = mine.vsplat; cast.setCustom(mine.vsplat); ui.mine(mine.photo); } else if (heroId === 'mine') heroId = 'wukong';
   [chaser] = await Promise.all([cast.actor('conductor'), select(heroId, true)]);
   await warmShaders(stage.app, stage.device, stage.cam);
   performance.mark('b5');
@@ -121,12 +121,12 @@ async function setRunner(blob) {
   if (blob) {
     try { await cast.actor('mine'); } catch (e) {
       console.error(e); cast.setCustom(prev);
-      await select(prevId === 'mine' && !prev ? 'beat' : prevId, true);
+      await select(prevId === 'mine' && !prev ? 'wukong' : prevId, true);
       return false;
     }
   }
   mineBlob = blob;
-  await select(blob ? 'mine' : 'beat', true);
+  await select(blob ? 'mine' : 'wukong', true);
   return true;
 }
 
@@ -135,7 +135,7 @@ async function select(id, silent) {
   ui.select(id, true);
   if (!silent) snd.unlock(), snd.click();
   let a;
-  try { a = await cast.actor(id); } catch (e) { console.error(e); if (heroId === id) { ui.select(id, false); if (id === 'mine') return select('beat', true); } return; }
+  try { a = await cast.actor(id); } catch (e) { console.error(e); if (heroId === id) { ui.select(id, false); if (id === 'mine') return select('wukong', true); } return; }
   if (heroId !== id) { if (a !== hero) a.show(false); return; } // a later click won
   if (hero && hero !== a) hero.show(false);
   hero = a; hero.show(true);
