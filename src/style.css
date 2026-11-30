@@ -192,3 +192,5 @@ html,body{margin:0;height:100%;background:#1a0f0a;overflow:hidden;font-family:va
 
 html { touch-action: manipulation; }
 button { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+body:has(#title:not(.out)) #game { touch-action: manipulation; }
