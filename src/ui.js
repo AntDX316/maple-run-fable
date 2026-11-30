@@ -17,7 +17,7 @@ export function createUI(root, h) {
       <div class="seal">紅葉</div>
       <div>
         <h1>MAPLE <span>RUN</span></h1>
-        <p class="sub">紅葉ラン · a railway runner in peak maple season</p>
+        <p class="sub">紅葉ラン · a railway runner in peak maple season</p><small class="credits"><a href="https://github.com/nanha0130/maple-run-fable" target="_blank" rel="noopener">Game by Nan Ha</a> · <a href="https://github.com/AntDX316" target="_blank" rel="noopener">Site by @AntDX316</a></small>
       </div>
     </header>
     <div class="title-bottom">

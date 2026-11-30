@@ -188,3 +188,4 @@ html,body{margin:0;height:100%;background:#1a0f0a;overflow:hidden;font-family:va
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}
 @media (max-height:520px){.panel.wide{padding:16px}.drop{aspect-ratio:auto;min-height:150px}.field{padding-top:12px}#make-go{margin-top:12px}.panel .alt{margin-top:8px}}
+.credits { display: block; margin-top: 5px; color: #fff4d9; font: 12px/1.5 system-ui, sans-serif; pointer-events: auto; } .credits a { color: inherit; touch-action: manipulation; }
