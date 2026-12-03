@@ -4,15 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host --port 5182",
-    "build": "vite build",
-    "preview": "vite preview --port 5183"
+    "dev": "cargo run --locked --features dev --bin serve-site -- --host",
+    "build": "cargo run --locked --bin package-site",
+    "preview": "cargo run --locked --features dev --bin serve-site -- --preview"
   },
   "dependencies": {
     "@viggle/splat-engine": "^0.1.1",
     "playcanvas": "2.18.0"
   },
   "devDependencies": {
-    "vite": "^8.2.2"
+    "esbuild": "0.28.2"
   }
 }

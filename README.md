@@ -8,9 +8,9 @@ Every runner, and the station master chasing them, is a PINOC Gaussian-splat cha
 Everything else (trees, track, station, bridge, textures, music) is generated in code at boot.
 
 ```
-npm install
-npm run dev        # http://localhost:5182   (needs WebGPU: desktop Chrome / Edge, Safari 26+)
-npm run build      # static build in dist/
+deno install --frozen --node-modules-dir=auto
+cargo run --locked --features dev --bin serve-site -- --host        # http://localhost:5182   (needs WebGPU: desktop Chrome / Edge, Safari 26+)
+cargo run --locked --bin package-site      # static build in dist/
 ```
 
 **Controls:** ←/→ or A/D switch track · ↑/W/Space jump · ↓/S roll (in the air: drop fast and roll on landing) ·

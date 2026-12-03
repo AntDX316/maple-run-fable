@@ -1,7 +1,8 @@
+import normalKernelUrl from './normals.wasm';
 // Every texture in the game is painted here on a 2D canvas at boot.
 import { rnd, lerp } from './gfx.js';
 
-const normalKernel = await fetch(new URL('./normals.wasm', import.meta.url))
+const normalKernel = await fetch(new URL(normalKernelUrl, import.meta.url))
   .then(response => response.arrayBuffer()).then(bytes => WebAssembly.instantiate(bytes))
   .then(({instance}) => instance.exports).catch(() => null);
 

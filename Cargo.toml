@@ -1,0 +1,22 @@
+[package]
+name = "maple-run-site"
+version = "1.0.0"
+edition = "2021"
+
+[[bin]]
+name = "package-site"
+path = "tools/package.rs"
+
+[[bin]]
+name = "serve-site"
+path = "tools/serve.rs"
+required-features = ["dev"]
+
+[features]
+dev = ["dep:axum", "dep:tokio", "dep:tower-http", "dep:clap"]
+
+[dependencies]
+axum = { version = "0.8", optional = true }
+tokio = { version = "1", features = ["net", "rt-multi-thread", "macros"], optional = true }
+tower-http = { version = "0.6", features = ["fs"], optional = true }
+clap = { version = "4", features = ["derive"], optional = true }
