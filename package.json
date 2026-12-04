@@ -3,11 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "cargo run --locked --features dev --bin serve-site -- --host",
-    "build": "cargo run --locked --bin package-site",
-    "preview": "cargo run --locked --features dev --bin serve-site -- --preview"
-  },
   "dependencies": {
     "@viggle/splat-engine": "^0.1.1",
     "playcanvas": "2.18.0"

@@ -4,6 +4,6 @@ A fork of Nan Ha’s three-track autumn railway runner. Dodge trains, collect ma
 
 The opening screen supports two-finger pinch zoom on portrait phones. Rust builds the production site and serves the local development preview.
 
-From the directory containing `package.json`, use `npm run dev` to start the development server, and use `npm run build` to produce a build.
+Install the locked frontend dependencies with `deno install --frozen --node-modules-dir=auto` from the repository root. Build the site with `cargo run --locked --bin package-site`. Start the local development server with `cargo run --locked --features dev --bin serve-site -- --host`. Preview the production build with `cargo run --locked --features dev --bin serve-site -- --preview`.
 
 The browser entry point is [index.html](index.html). Keep it alongside the other project files when serving a local copy so the browser can load its supporting assets.
